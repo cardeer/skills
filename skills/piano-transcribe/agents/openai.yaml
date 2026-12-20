@@ -1,0 +1,4 @@
+interface:
+  display_name: "Piano Transcribe"
+  short_description: "ถอดเพลงเป็นเปียโนโซโลสำหรับ FL Studio และ MuseScore"
+  default_prompt: "ใช้ $piano-transcribe ถอดเพลงนี้เป็นเปียโนโซโลระดับกลาง เก็บทำนองเด่นและทำไฟล์ FL Studio กับ MuseScore"
