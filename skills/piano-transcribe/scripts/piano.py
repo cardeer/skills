@@ -1,4 +1,4 @@
-"""Inspect two-hand MIDI and optionally build a DirectWave FLP on this PC."""
+"""Inspect two-hand MIDI and optionally build a DirectWave FLP from a verified template."""
 from argparse import ArgumentParser
 from collections import defaultdict
 from hashlib import sha256
@@ -6,7 +6,6 @@ from pathlib import Path
 from struct import pack, unpack_from, Struct
 import mido
 
-TEMPLATE = Path("E:/projects/piano-transcribe/hanabie-ressha/score-work/Solo96.flp")
 DIGEST = "9a1f0bb341337ed4003fc3f4d088c5d7368f00cfe087a57aef264b8854b6f9d0"
 NOTE = Struct("<IHHIHH8B")
 PPQ = 96
@@ -149,6 +148,10 @@ def build(args, notes, end, tempos, meters, marks, other):
     require(args.output.suffix.lower() == ".flp", "Use an .flp output filename")
     bpm = round(mido.tempo2bpm(next(iter(tempos), 500000)) * 1000)
     require(10000 <= bpm <= 522000, "Unsupported BPM")
+    require(
+        args.template is not None and args.template.is_file(),
+        "Supply a compatible --template file or import the MIDI in FL Studio",
+    )
     raw = args.template.read_bytes()
     require(sha256(raw).hexdigest() == DIGEST, "Unrecognized template. No output written")
     e = decode(raw)
@@ -228,7 +231,7 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("midi", type=Path)
     cli.add_argument("--output", type=Path, help="New .flp path, omit for audit only")
-    cli.add_argument("--template", type=Path, default=TEMPLATE)
+    cli.add_argument("--template", type=Path, help="Compatible DirectWave FLP for --output")
     cli.add_argument("--title")
     cli.add_argument("--lead", type=float, default=0, help="Silent quarter beats before MIDI tick zero")
     args = cli.parse_args()

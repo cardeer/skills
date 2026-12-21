@@ -22,8 +22,26 @@ Aim for an expressive intermediate solo. Preserve the original key and tempo as 
 - Shape the dynamics and pedal as part of the arrangement. Let the lead rise and relax with the phrase. Align hairpins with the dynamic they approach, clear the pedal on harmony changes and leave space for breaths and short attacks.
 - Keep the lead audible. Try the tune alone, then bass, then sparse inner thirds or sixths. Favor singable lines, alternating bass and broken chords, occasional offbeat replies and purposeful changes of register in repeated choruses.
 - Give each added figure a job. Echo an audible hook or bridge a genuine rest. Prefer holding the melody or leaving space when a run changes the perceived tune, fills a breath or obscures the next syllable. Compare with the plain version and remove any weaker addition.
-- Use short, comfortable groups for fast solos. Simplify the opposite hand during runs. Aim for simultaneous spans of an octave or less, avoid repeated octaves, rapid long jumps, collisions and unnecessary hand crossings. Check the *sounding* notes through holds. Keep useful pedal changes and practical fingerings at tricky entries.
-- If more calibration is needed on this PC, sample a quiet and a busy system from the user's scores in `~/Documents/music-sheets/general`. Gauge hand travel, density and textures. The hardest passage in that collection is not a difficulty target. Keep the reference PDFs unchanged and out of the delivery.
+- Use short, comfortable groups for fast solos. Simplify the opposite hand during runs. Aim for simultaneous spans of an octave or less, avoid repeated solid octaves, rapid long jumps, collisions and unnecessary hand crossings. Check the *sounding* notes through holds. Keep useful pedal changes and practical fingerings at tricky entries.
+
+## Match the feel by ear
+
+Work from the target recording even when there is no sheet collection. Before arranging the whole piece, compare a typical verse and the strongest hook. Count the subdivision, mark bass and drum accents, listen for gaps and pickups, and decide which hand carries the pulse under held notes. Play a short draft across the section boundary and compare its change in energy with the recording before expanding it. For a revision, use the user's description of the desired feel.
+
+For lively straight 4/4, try these one-bar left-hand sketches. Each column is an eighth note. Use 1 for the bass root, 5 for its fifth, 8 for its octave, x for a two-note chord reply and . for a rest. Over C major with C3 in the bass, try E3 + G3 for x. Choose inversions to keep the hands apart.
+
+```text
+Count           1 & 2 & 3 & 4 &
+Bouncy verse    1 . x 1 . 5 x 5
+Flowing build   1 5 8 5 1 5 8 5
+Driving hook    1 8 1 8 1 8 5 .
+```
+
+- For the light bounce the player likes in Kaze ni Naru, let the top line sing through the beat-three gap. Release bass and pedal before the gap, then answer on the offbeat. In a build, connect the broken chord and clear the pedal as harmony changes.
+- For a driving hook, alternate single low and high notes with a relaxed hand. Add quieter chord tones below selected melody accents. Break the pattern at pickups and simplify to fifths if the travel is tiring. Let the final hook grow by changing register or voicing where the source supports it.
+- For a gentler song, let the bass ring, space out the replies and keep the inner voices soft. Derive other meters, swing and subdivisions from the source. These sketches are options, never a required section order or fixed song template.
+- If the piano feels sad, stiff or dry, compare the same few bars at the original tempo with melody alone, then bass, then harmony. Check misplaced accents, low or heavy voicing, missing bass motion, excessive staccato and pedal blur. Change one variable and listen at matched loudness before carrying it through the song.
+- If the user provides a style example or points to a local collection, compare a quiet and a busy passage for touch, hand travel and density. Use the techniques with the target song's own melody and harmony. Keep private sheets unchanged and out of deliveries. When absent, proceed using the guidance above without requesting example PDFs.
 
 ## Revise a passage
 
@@ -36,6 +54,6 @@ For playback or notation issues, start with the user's saved project. A source r
 
 ## Build and verify
 
-Read [Production on this PC](references/production.md) when preparing or checking files. For the usual full arrangement provide editable FL Studio and MuseScore projects, split-hand MIDI, a readable PDF and a piano preview. Respect requests for fewer formats. Offer a slower practice copy or a simpler key when useful. Label every transposition and BPM. Never assume a particular tempo, pickup or transposition from a previous song.
+Read [Piano production](references/production.md) when preparing or checking files. For the usual full arrangement provide editable FL Studio and MuseScore projects, split-hand MIDI, a readable PDF and a piano preview. Respect requests for fewer formats. Offer a slower practice copy or a simpler key when useful. Label every transposition and BPM. Never assume a particular tempo, pickup or transposition from a previous song.
 
 Maintain one note source for both hands. Verify the score, real playback and the exported projects. Listen to the intro, verse, chorus, busiest transition and ending as well as every revised passage. Identify the current version and link its files directly. Distinguish the arrangement from an exact transcription and disclose any unverified exports. Keep temporary stems, raw recordings, old versions and tooling out of the user-facing package.
