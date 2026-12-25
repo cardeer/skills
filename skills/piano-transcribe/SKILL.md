@@ -1,6 +1,6 @@
 ---
 name: piano-transcribe
-description: Transcribe a recording or YouTube song into an expressive, playable two-hand piano solo, or refine a piano arrangement from a timestamp, circled score, MIDI or listening feedback. Use for ถอดเพลงเปียโน, แกะโน้ต, เรียบเรียง piano solo, แก้ลูกเติม, เสียงเปียโนขาด, or fixing piano melody, accompaniment, dynamics, pedal, slurs and ties in MuseScore and FL Studio.
+description: Transcribe a recording or YouTube song into an expressive, playable two-hand piano solo, or refine a piano arrangement from a timestamp, circled score, MIDI or listening feedback. Use for ถอดเพลงเปียโน, แกะโน้ต, เรียบเรียง piano solo, แก้ลูกเติม, เสียงเปียโนขาด, เสียงดรอป, or fixing piano melody, accompaniment, glissando, dynamics, pedal, slurs and ties in MuseScore and FL Studio.
 ---
 
 # Piano Transcribe
@@ -22,6 +22,7 @@ Aim for an expressive intermediate solo. Preserve the original key and tempo as 
 - Shape the dynamics and pedal as part of the arrangement. Let the lead rise and relax with the phrase. Align hairpins with the dynamic they approach, clear the pedal on harmony changes and leave space for breaths and short attacks.
 - Keep the lead audible. Try the tune alone, then bass, then sparse inner thirds or sixths. Favor singable lines, alternating bass and broken chords, occasional offbeat replies and purposeful changes of register in repeated choruses.
 - Give each added figure a job. Echo an audible hook or bridge a genuine rest. Prefer holding the melody or leaving space when a run changes the perceived tune, fills a breath or obscures the next syllable. Compare with the plain version and remove any weaker addition.
+- Default to no glissando. Keep a short, playable sweep only when it captures a distinctive gesture in the recording or a key arrival clearly loses its impact without it. A gap, register change or chorus entry alone is insufficient. Listen with and without it at tempo, then review the whole song in playback order, including repeats. If several serve the same purpose, keep only the strongest. If in doubt, leave it out.
 - Use short, comfortable groups for fast solos. Simplify the opposite hand during runs. Aim for simultaneous spans of an octave or less, avoid repeated solid octaves, rapid long jumps, collisions and unnecessary hand crossings. Check the *sounding* notes through holds. Keep useful pedal changes and practical fingerings at tricky entries.
 
 ## Match the feel by ear
@@ -55,5 +56,7 @@ For playback or notation issues, start with the user's saved project. A source r
 ## Build and verify
 
 Read [Piano production](references/production.md) when preparing or checking files. For the usual full arrangement provide editable FL Studio and MuseScore projects, split-hand MIDI, a readable PDF and a piano preview. Respect requests for fewer formats. Offer a slower practice copy or a simpler key when useful. Label every transposition and BPM. Never assume a particular tempo, pickup or transposition from a previous song.
+
+Check each full render and final preview for [sudden volume drops](references/production.md#volume-checks), including single melody notes that almost disappear over a steady accompaniment. Compare suspect spots with nearby phrases at fixed listening gain. Preserve intentional soft dynamics, rests and natural decay. Fix unintended dips at the source, render again and listen across the repair.
 
 Maintain one note source for both hands. Verify the score, real playback and the exported projects. Listen to the intro, verse, chorus, busiest transition and ending as well as every revised passage. Identify the current version and link its files directly. Distinguish the arrangement from an exact transcription and disclose any unverified exports. Keep temporary stems, raw recordings, old versions and tooling out of the user-facing package.

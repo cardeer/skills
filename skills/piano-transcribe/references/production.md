@@ -9,6 +9,12 @@ Use paths relative to the active song folder for outputs. Resolve skill scripts 
 - Export type 1 MIDI with tempo, meter and section markers, then right and left note tracks in that order. Use one note-on for a tied chain. Keep the top line clear even when the quieter inner notes fall on stronger beats. Listen for harsh velocities, muddy low thirds, clipped releases and octave jumps masquerading as new melody.
 - Start with a fresh song workspace. No previous project, PDF collection or template is needed to arrange, engrave or audit MIDI. Resolve the absolute path of each helper from the active skill folder. The examples below use that folder as the working directory and absolute song file paths supplied by the caller. Use a local piano render when available. If an application is unavailable, finish the supported files and report any missing or unverified formats.
 
+### Optional glissando
+
+- Mark the hand, start, landing and time available. Check that the hand is free and a single sweep across adjacent white or black keys fits the harmony and register in each key. Shorten or omit it if it steals the pickup, blurs the lead or makes the landing awkward.
+- In MusicXML, pair [`notations/glissando`](https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/glissando/) start and stop on the endpoint notes with the same number. Check the line after import. Playback can default to chromatic. In [MuseScore](https://handbook.musescore.org/notation/expressive-markings/arpeggios-and-glissandos), select the line and set Properties → Playback → Style to White keys or Black keys to match the gesture.
+- For MIDI and FL Studio, use short, lighter notes for the intervening keys on the same hand track. If the exported MIDI already contains the sweep, check its pitches and timing before editing so it plays only once. Verify a single on-time landing and a clean pedal release by ear.
+
 ## FL Studio
 
 The bundled Python helper uses Python 3.11+ and `mido`. Run it with the interpreter in the working environment or use `uv run --with mido` when available. The audit works without an FL template. It checks simultaneous spans through note-offs, hand overlap and consecutive upper pitches at 96 PPQ. Review warnings in context. It cannot assess phrasing, fingering or pedaling by itself.
@@ -39,16 +45,21 @@ python scripts/piano.py "<song>/Piano.mid" --template "<path>/Solo96.flp" --titl
 3. In a saved copy, isolate per-note velocity overrides before changing pitches or ties. In one test MuseScore 4.7.8 exported correct MIDI while small signed `veloType=offset` settings made some melody attacks almost silent in audio. Test the same passage with the affected note-level `veloType` and `velocity` removed. Preserve instrument settings. Prefer dynamic markings and hairpins for the lead. If needed, set explicit accompaniment and inner-note velocities in 1–127 following the dynamic curve. Check the result by ear and compare matched renders. Preserve existing custom settings where they work.
 4. After an edit, export again from the saved score. Verify every affected key and practice tempo. Compare a short before/after excerpt from the same playback engine with comparable loudness and identical musical boundaries. Keep the prior version recoverable and leave unrelated FLP, MIDI and audio files unchanged for a MuseScore-only repair.
 
-### Optional read-only check
+## Volume checks
 
-`scripts/check_musescore.py` reads an MSCZ or MSCX using the Python standard library. With matching MuseScore MIDI and audio it screens the highest note at each attack on the selected note-bearing track. Use the same score version, key, tempo and untrimmed timeline. Measure the audio delay relative to MIDI time zero using several clear attacks, preserving any initial rests. A missing pickup can make the first audible attack misleading. Replace the example delay below with the measured value.
+Listen through each delivered render at fixed gain. Check the lead against the backing and the level of the entire piano through section and pattern changes. Loop any abrupt dip with a few beats on both sides. Compare the same phrase elsewhere and check the intended dynamics, releases and rests before editing.
+
+When matched MIDI and audio are available, run `scripts/check_musescore.py` on the full performance. Select the track carrying the melody and repeat for hand changes. Use the same version, key, tempo and untrimmed timeline. Measure the delay from MIDI to audio using several clear attacks, including any FL lead-in and preserving initial rests. Replace the sample offset below. The optional MSCZ or MSCX argument also checks the score itself using the Python standard library.
 
 ```text
 python scripts/check_musescore.py "<song>/Piano.mscz"
 uv run --with mido --with numpy --with soundfile scripts/check_musescore.py "<song>/Piano.mscz" --midi "<song>/check.mid" --audio "<song>/check.mp3" --track 1 --offset 0.052 --all
+uv run --with mido --with numpy --with soundfile scripts/check_musescore.py --midi "<song>/Piano.mid" --audio "<song>/FL.wav" --track 1 --offset 0.052 --all
 ```
 
-The helper reports structural counts, velocity overrides, skipped windows and unusually weak spectral peaks. Use `--all` to list every flagged audio time and skipped MIDI time. Match each suspect pitch and beat to its own velocity settings in the saved score. Compare similar attacks that sound normal. Counts alone cannot validate endpoints. The screen can miss masked notes, mid-note cutoffs, rolled chords and inner melodies. Inspect the note lengths and listen to those separately.
+Use `--all` to review every flag at its audio time and every skipped window at its MIDI time. The helper flags top-note peaks over 16 dB below nearby attacks or 24 dB below the track median, and abrupt mix losses over 18 dB within a held MIDI note. Treat flags as listening cues. A deliberate shift to a softer section can also trigger one. Very fast glissando notes, inner melodies and tones masked by accompaniment can escape the check. Listen to those separately, including the landing.
+
+If only the melody fades, isolate that hand and check note lengths, velocity overrides, dynamics and voicing. If both hands drop, check CC7/CC11, mixer and master automation, pattern boundaries and export settings. Compare the saved project's render with the final encoded preview. Correct the smallest confirmed cause, preserve the intended dynamic range and repeat the check. Raising global gain or compressing the whole song can hide the problem.
 
 ## Handoff
 
