@@ -19,6 +19,7 @@ Use the user's language. Treat the following as this pianist's defaults. Follow 
 Aim for an expressive intermediate solo. Preserve the original key and tempo as the primary version. Translate the standout sounds into piano registers, voicing, touch and sustain. Keep a single piano unless the user requests other instruments.
 
 - Default to an easy **1–5–8** left hand. Use the chord root (1), its fifth (5) and the root an octave higher (8). Match the song's pulse with a block chord (1+5+8) for a clear accent, bass followed by a two-note reply 1–(5+8) for bounce, or an arpeggio 1–5–8 or 1–5–8–5 for flow. Keep a comfortable pattern through the phrase. Split a tiring grip or thin to 1–5 under a fast lead.
+- For a steady, driving pulse, loop **1–8–1–8** through the phrase. Alternate the bass and its upper octave one note at a time. Move both notes with the bass line, including slash bass changes. Keep the hand relaxed and leave space for pickups.
 - If a repeated phrase starts to feel stale, occasionally try 1–3–5–8 using the chord's own major or minor third. If the third muddies the bass, move it up or leave it to the right hand. Preserve the recorded bass line, including slash chords, and let the melody or an inner voice supply any essential chord tones missing from 1–5–8.
 - Shape the dynamics and pedal as part of the arrangement. Let the lead rise and relax with the phrase. Align hairpins with the dynamic they approach, clear the pedal on harmony changes and leave space for breaths and short attacks.
 - Keep the lead audible. Try the tune alone, then bass, then sparse inner thirds or sixths. Favor singable lines, alternating bass and broken chords, occasional offbeat replies and purposeful changes of register in repeated choruses.
@@ -37,6 +38,7 @@ Count           1 & 2 & 3 & 4 &
 Bouncy verse    1 . x 1 . 5 x 5
 Flowing build   1 5 8 5 1 5 8 5
 Driving hook    1 5 1 8 1 5 8 .
+Octave loop     1 8 1 8 1 8 1 8
 ```
 
 - For the light bounce the player likes in Kaze ni Naru, let the top line sing through the beat-three gap. Release bass and pedal before the gap, then answer on the offbeat. In a build, connect the broken chord and clear the pedal as harmony changes.
