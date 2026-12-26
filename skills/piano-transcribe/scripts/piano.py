@@ -56,7 +56,27 @@ def read_midi(path):
     return events, end, tempos, meters, marks, other
 
 
-def audit(events):
+def repeated_lh_chords(events):
+    """Yield tick, repeated pitch and chord for close LH single-to-chord attacks."""
+    attacks = defaultdict(list)
+    for start, key, duration, hand, _ in events:
+        if hand == 1:
+            attacks[start].append((key, start + duration))
+    previous = None
+    for tick, group in sorted(attacks.items()):
+        if len(group) == 1:
+            previous = group[0]
+            continue
+        if previous is not None:
+            key, release = previous
+            # Allow a short articulation gap. A held tone has no new attack.
+            chord = tuple(sorted(pitch for pitch, _ in group))
+            if key in chord and 0 <= tick - release <= PPQ // 8:
+                yield tick, key, chord
+        previous = None
+
+
+def audit(events, *, show_all=False):
     changes = defaultdict(list)
     for t, key, dur, hand, _ in events:
         changes[t].append((1, hand, key))
@@ -90,8 +110,14 @@ def audit(events):
         if all(active) and min(active[0]) <= max(active[1]):
             warnings.append((t, "hands overlap"))
     print(f"{len(events)} attacks, RH/LH max spans {spans}, top-note leaps {jumps}")
-    if warnings:
-        print(f"Review {len(warnings)} positions, first 12 in ticks at 96 PPQ:", warnings[:12])
+    repeats = list(repeated_lh_chords(events))
+    if show_all and not repeats:
+        print("No close LH single-to-chord repetitions detected.")
+    for label, items in (("Span, jump or overlap", warnings),
+                         ("LH single repeated in chord (tick, key, chord)", repeats)):
+        if items:
+            sample = items if show_all else items[:12]
+            print(f"{label} at {PPQ} PPQ, showing {len(sample)} of {len(items)}", sample)
 
 
 def word(n):
@@ -230,6 +256,7 @@ def build(args, notes, end, tempos, meters, marks, other):
 if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("midi", type=Path)
+    cli.add_argument("--all", action="store_true", help="Show all audit positions at 96 PPQ")
     cli.add_argument("--output", type=Path, help="New .flp path, omit for audit only")
     cli.add_argument("--template", type=Path, help="Compatible DirectWave FLP for --output")
     cli.add_argument("--title")
@@ -237,7 +264,7 @@ if __name__ == "__main__":
     args = cli.parse_args()
     try:
         info = read_midi(args.midi)
-        audit(info[0])
+        audit(info[0], show_all=args.all)
         if args.output:
             build(args, *info)
     except (ValueError, OSError, EOFError) as err:

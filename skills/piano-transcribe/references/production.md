@@ -15,14 +15,23 @@ Use paths relative to the active song folder for outputs. Resolve skill scripts 
 - In MusicXML, pair [`notations/glissando`](https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/glissando/) start and stop on the endpoint notes with the same number. Check the line after import. Playback can default to chromatic. In [MuseScore](https://handbook.musescore.org/notation/expressive-markings/arpeggios-and-glissandos), select the line and set Properties → Playback → Style to White keys or Black keys to match the gesture.
 - For MIDI and FL Studio, use short, lighter notes for the intervening keys on the same hand track. If the exported MIDI already contains the sweep, check its pitches and timing before editing so it plays only once. Verify a single on-time landing and a clean pedal release by ear.
 
-## FL Studio
+## Two-hand MIDI audit
 
-For piano solo or piano and violin only, skip FL Studio unless the user explicitly requests an FL Studio project. Render previews and comparisons from the saved MuseScore score or MIDI. The MIDI audit below works without creating an FLP.
-
-The bundled Python helper uses Python 3.11+ and `mido`. Run it with the interpreter in the working environment or use `uv run --with mido` when available. The audit works without an FL template. It checks simultaneous spans through note-offs, hand overlap and consecutive upper pitches at 96 PPQ. Review warnings in context. It cannot assess phrasing, fingering or pedaling by itself.
+Run the read-only audit with Python 3.11+ and `mido` on a type 1 MIDI with separate right and left hand tracks in that order. Use `--all` to see every position. The default lists up to 12 per category.
 
 ```text
-python scripts/piano.py "<song>/Piano.mid"
+python scripts/piano.py "<song>/Piano.mid" --all
+```
+
+- Check simultaneous spans through note-offs, hand overlap and consecutive upper pitches. Positions use 96 ticks per quarter note. Map them back through the actual pickup, meter changes and short bars.
+- The left-hand check flags a single attack followed by a chord that strikes the same MIDI key again within 12 ticks of release. It follows the left hand across barlines and intervening right-hand notes. A tie with no new attack and a direct bass-to-dyad reply on different keys stay clear.
+- Listen to the lead-in and the release of each flagged chord. Compare a lighter voicing with the original accent, especially at a new downbeat. Check staggered chords, short gates and long gaps by ear as these can escape the scan. Rerun on the saved score’s MIDI after editing.
+
+## FL Studio
+
+For piano solo or piano and violin only, skip FL Studio unless the user explicitly requests an FL Studio project. Render previews and comparisons from the saved MuseScore score or MIDI.
+
+```text
 python scripts/piano.py "<song>/Piano.mid" --template "<path>/Solo96.flp" --title "Song title" --output "<song>/Piano.flp"
 ```
 
@@ -65,4 +74,6 @@ If only the melody fades, isolate that hand and check note lengths, velocity ove
 
 ## Handoff
 
-Give the user one clearly named current project. Where requested, refresh every key and practice copy, previews, PDF and ZIP together. Check archive integrity and avoid including reference tracks or private sheets. Keep before/after excerpts at matching tempo and gain, trimming the same phrase and lead-in for each. Describe timings in the linked clip. Remove only known disposable files made for the current job.
+Keep one current delivery folder. Refresh the requested keys, practice copies, previews and PDFs together. If a ZIP is requested, verify its contents against the current files and exclude reference tracks and private sheets. Match the tempo, playback engine, loudness, phrase and lead-in of each comparison pair. Give the start times in the linked clip.
+
+Clean up temporary files created for this job. For a user-requested cleanup of older work, limit the inventory to the requested song or project. Check for newer user edits and dependencies before recycling superseded exports, test renders, page previews, caches or ZIPs. Preserve current links, editable sources, stems, scripts, required backups and installed environments. Check archives for unique project files or samples. Extract and verify any needed files together without overwriting edits before recycling the archive. Verify the retained files after cleanup.

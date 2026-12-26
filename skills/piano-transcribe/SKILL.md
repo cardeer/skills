@@ -1,6 +1,6 @@
 ---
 name: piano-transcribe
-description: Transcribe a recording or YouTube song into an expressive, playable two-hand piano solo or piano and violin duet, or refine a piano arrangement from a timestamp, circled score, MIDI or listening feedback. Use for ถอดเพลงเปียโน, แกะโน้ต, เรียบเรียง piano solo, แก้ลูกเติม, โน้ตแทรก, เหมือนคำเกิน, เสียงเปียโนขาด, เสียงดรอป, or fixing piano melody, accompaniment, glissando, dynamics, pedal, slurs and ties in MuseScore and FL Studio.
+description: Transcribe a recording or YouTube song into an expressive, playable two-hand piano solo or piano and violin duet, or refine a piano arrangement from a timestamp, circled score, MIDI or listening feedback. Use for ถอดเพลงเปียโน, แกะโน้ต, เรียบเรียง piano solo, แก้คอร์ดฝืนมือ, มือซ้ายกดซ้ำ, แก้ลูกเติม, โน้ตแทรก, เหมือนคำเกิน, เสียงเปียโนขาด, เสียงดรอป, or fixing piano melody, accompaniment, glissando, dynamics, pedal, slurs and ties in MuseScore and FL Studio.
 ---
 
 # Piano Transcribe
@@ -20,12 +20,13 @@ Use the user's language. Treat the following as this pianist's defaults. Follow 
 Aim for an expressive intermediate solo. Preserve the original key and tempo as the primary version. Translate the standout sounds into piano registers, voicing, touch and sustain. Keep a single piano unless the user requests other instruments.
 
 - Default to an easy **1–5–8** left hand. Use the chord root (1), its fifth (5) and the root an octave higher (8). Match the song's pulse with a block chord (1+5+8) for a clear accent, bass followed by a two-note reply 1–(5+8) for bounce, or an arpeggio 1–5–8 or 1–5–8–5 for flow. Keep a comfortable pattern through the phrase. Split a tiring grip or thin to 1–5 under a fast lead.
+- Avoid **1–5–(5+8)**. Replaying the fifth under the octave can sound like a forced extra accent, especially before a rest. Play 1–5–8 and keep the rest, or hold the octave for the written duration. Use 1–5–8–5 when the pulse calls for a return. For a chord reply, go straight from 1 to (5+8).
 - For a steady, driving pulse, loop **1–8–1–8** through the phrase. Alternate the bass and its upper octave one note at a time. Move both notes with the bass line, including slash bass changes. Keep the hand relaxed and leave space for pickups.
 - If a repeated phrase starts to feel stale, occasionally try 1–3–5–8 using the chord's own major or minor third. If the third muddies the bass, move it up or leave it to the right hand. Preserve the recorded bass line, including slash chords, and let the melody or an inner voice supply any essential chord tones missing from 1–5–8.
 - Shape the dynamics and pedal as part of the arrangement. Let the lead rise and relax with the phrase. Align hairpins with the dynamic they approach, clear the pedal on harmony changes and leave space for breaths and short attacks.
 - Keep the lead audible. Try the tune alone, then bass, then sparse inner thirds or sixths. Favor singable lines, alternating bass and broken chords, occasional offbeat replies and purposeful changes of register in repeated choruses.
 - Listen across the whole song for accents that could use **3–4 right-hand notes played together**, including the melody. A group chant (“โว้”), a band entrance, a held note after a run or a final cadence can benefit. Check each repeat by ear. Leave quick passing notes and softer replies light so the accents stand out.
-- Keep the original melody on top with its rhythm and holds intact. Fit quieter chord tones underneath within an octave, clear of the left hand. Try three notes first and add a fourth where the stronger accent still feels comfortable. Compare at tempo with the lighter version at matched loudness. Thin the chord if it masks the tune or makes the next move awkward.
+- Keep the original melody on top with its rhythm and holds intact. Fit quieter chord tones underneath within an octave, clear of the left hand. Try three notes first and add a fourth where the stronger accent still feels comfortable. Compare the approach, chord and next note at tempo with a lighter version at matched loudness. Drop a doubled octave or use a closer inversion if the chord masks the tune or the next move feels awkward. For a repeated melody pitch, place the chord on the accented syllable and leave the other attack light.
 - Preserve breaths and rests. Let the bass carry the pulse under a held note. Leave the right hand quiet unless a recognizable instrumental answer or a musically important fill belongs there. Compare with the figure muted at tempo. Omit it if it sounds like another syllable, crowds the next pickup or merely fills time.
 - If the melody starts before a barline and continues over a chord change, tie the held pitch across the change and play the new harmony beneath it. Check that the top note sounds once and the lower notes enter on time.
 - Default to no glissando. Keep a short, playable sweep only when it captures a distinctive gesture in the recording or a key arrival clearly loses its impact without it. A gap, register change or chorus entry alone is insufficient. Listen with and without it at tempo, then review the whole song in playback order, including repeats. If several serve the same purpose, keep only the strongest. If in doubt, leave it out.
@@ -39,7 +40,7 @@ For lively straight 4/4, try these one-bar left-hand sketches. Each column is an
 
 ```text
 Count           1 & 2 & 3 & 4 &
-Bouncy verse    1 . x 1 . 5 x 5
+Bouncy verse    1 . x 1 . 5 8 5
 Flowing build   1 5 8 5 1 5 8 5
 Driving hook    1 5 1 8 1 5 8 .
 Octave loop     1 8 1 8 1 8 1 8
@@ -58,11 +59,12 @@ For playback or notation issues, start with the user's saved project. A source r
 1. Locate the marked beats by melody, chord and neighboring notes. Count the pickup, project lead-in and score numbering separately. A screenshot can disambiguate a spoken bar number. Ask for a timestamp only when useful.
 2. For musical edits, loop the source and current piano with the same lead-in. Diagnose wrong pitch, wrong attack, inner voice too loud, register jump or excessive decoration. Change the smallest relevant phrase. Keep unrelated material stable. For repeated problems, check the entire arrangement, including analogous passages and each variant. Compare repeated verses independently for syllables, holds and pickup differences.
 3. For “เหมือนคำเกิน” or “โน้ตแทรก”, sing along with the source, the bare piano melody and both hands. Check the last note before the barline and the first after it. If only the full piano sounds crowded, isolate the inner voices and replies before changing the tune. Audition the simpler version through the next pickup and check similar spots throughout the song by ear.
-4. Protect existing edits. Keep a recoverable prior version in the work area while revising. Present one current delivery folder and matching ZIP when packaging. If asked to remove older versions, verify the latest files and any user edits first, then recycle only superseded deliveries for that arrangement. Update affected outputs from the same note data. For an audible revision supply a short matched before/after clip in that order, with a brief gap, or show the corrected measure for a notation-only edit.
+4. For “คอร์ดฝืนมือ” or a marked chord shape, play the affected hand alone through the next beat, then both hands at tempo. Run the [two-hand MIDI audit](references/production.md#two-hand-midi-audit) across the entire performance, including barlines, repeats and the final chord. Review each repeated key by ear. Keep intentional downbeat accents and distinguish a held key from a fresh attack. For voicing edits, compare the melody pitches, onsets, releases and rests before and after.
+5. Protect existing edits and keep a recoverable prior version while revising. Update affected outputs from the same note data. For audible edits, supply a matched before/after clip in that order with a brief gap. When the melody masks a bass change, start with the left hand alone, then play both hands. For notation-only edits, show the corrected measure.
 
 ## Build and verify
 
-Read [Piano production](references/production.md) when preparing or checking files. For a full arrangement, provide an editable MuseScore project, split-hand MIDI, a readable PDF and an audio preview. Respect requests for fewer formats.
+Read [Piano production](references/production.md) when preparing or checking files. For a full arrangement, provide an editable MuseScore project, split-hand MIDI, a readable PDF and an audio preview. Respect requests for fewer formats. Deliver the current files directly in one folder. Create a ZIP only on request. For requested cleanup, follow the [handoff and cleanup checks](references/production.md#handoff).
 
 - For piano solo and piano–violin duets, create an FL Studio project (.flp) only if the user explicitly requests one. This includes temporary projects for previews, revisions and comparisons.
 - For other ensembles, include FL Studio in the usual full delivery.
