@@ -1,6 +1,6 @@
 ---
 name: piano-transcribe
-description: Transcribe a recording or YouTube song into an expressive, playable two-hand piano solo, or refine a piano arrangement from a timestamp, circled score, MIDI or listening feedback. Use for ถอดเพลงเปียโน, แกะโน้ต, เรียบเรียง piano solo, แก้ลูกเติม, โน้ตแทรก, เหมือนคำเกิน, เสียงเปียโนขาด, เสียงดรอป, or fixing piano melody, accompaniment, glissando, dynamics, pedal, slurs and ties in MuseScore and FL Studio.
+description: Transcribe a recording or YouTube song into an expressive, playable two-hand piano solo or piano and violin duet, or refine a piano arrangement from a timestamp, circled score, MIDI or listening feedback. Use for ถอดเพลงเปียโน, แกะโน้ต, เรียบเรียง piano solo, แก้ลูกเติม, โน้ตแทรก, เหมือนคำเกิน, เสียงเปียโนขาด, เสียงดรอป, or fixing piano melody, accompaniment, glissando, dynamics, pedal, slurs and ties in MuseScore and FL Studio.
 ---
 
 # Piano Transcribe
@@ -62,7 +62,12 @@ For playback or notation issues, start with the user's saved project. A source r
 
 ## Build and verify
 
-Read [Piano production](references/production.md) when preparing or checking files. For the usual full arrangement provide editable FL Studio and MuseScore projects, split-hand MIDI, a readable PDF and a piano preview. Respect requests for fewer formats. Offer a slower practice copy or a simpler key when useful. Label every transposition and BPM. Never assume a particular tempo, pickup or transposition from a previous song.
+Read [Piano production](references/production.md) when preparing or checking files. For a full arrangement, provide an editable MuseScore project, split-hand MIDI, a readable PDF and an audio preview. Respect requests for fewer formats.
+
+- For piano solo and piano–violin duets, create an FL Studio project (.flp) only if the user explicitly requests one. This includes temporary projects for previews, revisions and comparisons.
+- For other ensembles, include FL Studio in the usual full delivery.
+
+Offer a slower practice copy or a simpler key when useful. Label every transposition and BPM. Never assume a particular tempo, pickup or transposition from a previous song.
 
 Check each full render and final preview for [sudden volume drops](references/production.md#volume-checks), including single melody notes that almost disappear over a steady accompaniment. Compare suspect spots with nearby phrases at fixed listening gain. Preserve intentional soft dynamics, rests and natural decay. Fix unintended dips at the source, render again and listen across the repair.
 

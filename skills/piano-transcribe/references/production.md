@@ -17,6 +17,8 @@ Use paths relative to the active song folder for outputs. Resolve skill scripts 
 
 ## FL Studio
 
+For piano solo or piano and violin only, skip FL Studio unless the user explicitly requests an FL Studio project. Render previews and comparisons from the saved MuseScore score or MIDI. The MIDI audit below works without creating an FLP.
+
 The bundled Python helper uses Python 3.11+ and `mido`. Run it with the interpreter in the working environment or use `uv run --with mido` when available. The audit works without an FL template. It checks simultaneous spans through note-offs, hand overlap and consecutive upper pitches at 96 PPQ. Review warnings in context. It cannot assess phrasing, fingering or pedaling by itself.
 
 ```text
